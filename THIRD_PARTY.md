@@ -4,5 +4,5 @@
 - React, Motion (`motion/react`) and Lucide icons (`lucide-react`) are installed from npm and bundled by Vite.
 - Inter (900), Figtree (300 to 600) and IBM Plex Mono (400) are self-hosted from the `@fontsource` packages, Latin subsets only. SIL Open Font License 1.1.
 - Brand marks come from [Simple Icons](https://simpleicons.org) over their CDN.
-- The hero cut-out (`public/ben-cutout.webp`) was made locally from the owner's photo with the ISNet and MODNet matting models (Apache 2.0), run through transformers.js.
+- The hero cut-out (`public/ben-cutout.webp`) was made locally from the owner's photo: upscaled 4x with Swin2SR (real-world model, Apache 2.0), then matted with ISNet and MODNet (Apache 2.0), all run through transformers.js.
 - Project screenshots, photos, certificates and resume are the owner's existing portfolio assets.

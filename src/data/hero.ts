@@ -23,7 +23,7 @@ export const HERO: Omit<EliasProps, 'children'> = {
   // HARRIZON is two letters longer than the original's last name, so its line is set smaller to span the same width
   nameFit: { first: 302, last: 180, firstNarrow: 33.2, lastNarrow: 18.1 },
   // On the wide composition he stands right of the intro; on a phone, on the right of the paper looking across the name
-  portraitAnchor: 892,
+  portraitAnchor: 878,
   portraitNarrowSide: 'right',
   portraitMinHeight: 480,
   intro: {
@@ -33,8 +33,8 @@ export const HERO: Omit<EliasProps, 'children'> = {
   },
   portrait: {
     src: '/ben-cutout.webp',
-    width: 826,
-    height: 1098,
+    width: 1111,
+    height: 1500,
     alt: 'Elvin Harrizon in a black graduation robe, hands clasped, looking to his right'
   },
   books: [
