@@ -5,17 +5,24 @@
 portfolio-prompt.md
 
 # Source screenshots and pre-optimisation originals. The site serves the
-# WebP versions in project/opt/; these stay local (OneDrive holds them).
-project/*.png
+# WebP versions in public/project/opt/; these stay local (OneDrive holds them).
+project/
 elvin-original.jpg
 index.backup.html
 
-# Local dependencies, preview output and redesign source.
+# The new portrait's source photo and the design reference. The site serves
+# the cut-out (public/ben-cutout.webp) and a cropped share image instead.
+Ben.jpg
+rujukan.png
+
+# Local dependencies, build output and redesign source.
 node_modules/
 dist/
+dist-ssr/
+*.tsbuildinfo
 .work/
 redesign.txt
 
 # Raw source material for the redesign (WhatsApp exports). The site
-# serves the optimised copies in blog/; the originals stay local.
+# serves the optimised copies in public/blog/; the originals stay local.
 New Creative/

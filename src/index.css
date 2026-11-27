@@ -1,0 +1,380 @@
+@import 'tailwindcss';
+
+/**
+ * One palette for the whole page: the Elias block's ink, page, paper and orange. The sections below the hero
+ * live inside the block's <main>, so they read the same --color-ea-* tokens; the sticky bar outside it gets
+ * them from :root. Dark mode swaps the tokens in both places, and follows the system unless the visitor has
+ * picked a theme with the toggle.
+ */
+:root {
+  --color-ea-page: #f6f4f0;
+  --color-ea-accent: #ff4829;
+  --color-ea-ink: #171412;
+  --color-ea-muted: #69635e;
+  --color-ea-paper: #efe9df;
+  --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-ea-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  /* the orange as a text colour on paper needs a touch more weight to pass AA at body sizes */
+  --color-ea-accent-text: #c22e0e;
+  --logo-tint: 171412;
+  color-scheme: light;
+}
+
+/* The block declares its own muted grey (4.37:1 on its page colour); this keeps body text at AA */
+:root [data-slot='elias'],
+:root .ea-hero {
+  --color-ea-muted: #69635e;
+}
+
+/* :root plus an attribute outranks the block's own [data-slot='elias'] token rule, whatever the order */
+:root[data-theme='dark'],
+:root[data-theme='dark'] [data-slot='elias'],
+:root[data-theme='dark'] .ea-hero {
+  --color-ea-page: #141210;
+  --color-ea-ink: #f2ede6;
+  --color-ea-muted: #a69e97;
+  --color-ea-paper: #211d1a;
+  --color-ea-accent-text: #ff6a4d;
+  --logo-tint: f2ede6;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']),
+  :root:not([data-theme='light']) [data-slot='elias'],
+  :root:not([data-theme='light']) .ea-hero {
+    --color-ea-page: #141210;
+    --color-ea-ink: #f2ede6;
+    --color-ea-muted: #a69e97;
+    --color-ea-paper: #211d1a;
+    --color-ea-accent-text: #ff6a4d;
+    --logo-tint: f2ede6;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-page: var(--color-ea-page);
+  --color-ink: var(--color-ea-ink);
+  --color-accent: var(--color-ea-accent);
+  --color-accent-text: var(--color-ea-accent-text);
+  --color-muted: var(--color-ea-muted);
+  --color-paper: var(--color-ea-paper);
+  --font-display: var(--font-ea-display);
+  --font-sans: var(--font-ea-sans);
+  --font-mono: var(--font-ea-mono);
+}
+
+@layer base {
+  html {
+    background: var(--color-ea-page);
+    color: var(--color-ea-ink);
+    font-family: var(--font-ea-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 88px;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-ea-page);
+    color: var(--color-ea-ink);
+    min-height: 100dvh;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  ::selection {
+    background: var(--color-ea-accent);
+    color: #f6f4f0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ea-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Component classes sit in their layer, so Tailwind utilities on the same element still win */
+@layer components {
+  /* ------------------------------------------------------------------ shared pieces */
+
+  /* The page container lines up with the hero's: the same 16, 24 then 40px gutter and the 1440px cap */
+  .wrap {
+    width: min(100% - 32px, 1440px);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      width: min(100% - 48px, 1440px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .wrap {
+      width: min(100% - 80px, 1440px);
+    }
+  }
+
+  /* Section titles share the hero name's voice: Inter Black capitals, the first word in orange */
+  .sec-title {
+    font-family: var(--font-ea-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    font-size: clamp(44px, 8.2vw, 124px);
+    text-wrap: balance;
+  }
+
+  .sec-title em {
+    font-style: normal;
+    color: var(--color-ea-accent);
+  }
+
+  .sec-lede {
+    max-width: 46ch;
+    color: var(--color-ea-muted);
+    font-size: clamp(16px, 1.25vw, 18px);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /**
+   * Outlined capitals, the hero's ink-spotlight type held still. It uses the hero's silhouette filter rather than a
+   * text stroke, because Inter's letters are built from overlapping shapes and a stroke draws their seams.
+   */
+  .outline-type {
+    color: var(--color-ea-ink);
+    filter: url(#ea-ink-outline);
+  }
+
+  /* A round rubber stamp, the letter's "Seal & send" mark reused for years and awards */
+  .stamp {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-ea-accent);
+    border-radius: 50%;
+    color: var(--color-ea-accent-text);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .stamp::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.55;
+  }
+
+  /* Brand marks are single-colour Simple Icons; dark mode inverts the ink ones */
+  .logo-mark {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  :root[data-theme='dark'] .logo-mark {
+    filter: invert(0.92);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .logo-mark {
+      filter: invert(0.92);
+    }
+  }
+
+  /* ------------------------------------------------------------------ tech marquee */
+
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      mask-image: none;
+    }
+
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+    }
+
+    .marquee-track > [aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  /* ------------------------------------------------------------------ backend code cell */
+
+  .code {
+    font-family: var(--font-ea-mono);
+    font-size: 13px;
+    line-height: 1.72;
+    white-space: pre;
+    overflow-x: auto;
+    color: #e9e3da;
+  }
+
+  .code .k {
+    color: #ff7a5c;
+  }
+
+  .code .f {
+    color: #f6f4f0;
+    font-weight: 500;
+  }
+
+  .code .s {
+    color: #f2c48d;
+  }
+
+  .code .c {
+    color: #8f877f;
+  }
+
+  .code .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.2em;
+    background: var(--color-ea-accent);
+    animation: ea-caret 1s steps(2, jump-none) infinite;
+  }
+
+  /* ------------------------------------------------------------------ gallery grid */
+
+  .gallery {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(96px, 12.9vw, 190px);
+  }
+
+  .g-a {
+    grid-column: 1 / 9;
+    grid-row: 1 / 3;
+  }
+
+  .g-b {
+    grid-column: 1 / 9;
+    grid-row: 3 / 5;
+  }
+
+  .g-v {
+    grid-column: 9 / 13;
+    grid-row: 1 / 5;
+  }
+
+  .g-p {
+    grid-column: span 3;
+    grid-row: span 2;
+  }
+
+  .g-c {
+    grid-column: 1 / 5;
+    grid-row: 7 / 10;
+  }
+
+  .g-d {
+    grid-column: 5 / 13;
+    grid-row: 7 / 10;
+  }
+
+  /* a phone gets two columns, and each tile its own shape; a tile beside a taller one stretches to match */
+  @media (max-width: 640px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: auto;
+      gap: 8px;
+    }
+
+    .gallery > * {
+      grid-column: auto;
+      grid-row: auto;
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery > .g-a {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery > .g-b {
+      grid-column: 1 / -1;
+      aspect-ratio: 2 / 1;
+    }
+
+    .gallery > .g-d {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery > .g-v {
+      aspect-ratio: 9 / 16;
+    }
+  }
+
+  /* ------------------------------------------------------------------ viewers */
+
+  dialog.viewer {
+    max-width: min(94vw, 1100px);
+    max-height: 94dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ea-ink);
+    overflow: visible;
+  }
+
+  dialog.viewer::backdrop {
+    background: rgb(20 18 16 / 0.82);
+    backdrop-filter: blur(3px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.viewer[open] {
+      animation: viewer-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+
+  @keyframes viewer-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+}

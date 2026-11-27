@@ -1,8 +1,8 @@
 # Third-party assets
 
-- GSAP and ScrollTrigger 3.12.5 power the scroll work. Local copies in `vendor/gsap` retain their distribution license headers.
-- Phosphor Icons 2.1.1 supply every icon on the page. Local web fonts and styles are in `vendor/phosphor`.
-- Geist and Geist Mono are served locally from `assets/fonts`, downloaded through Google Fonts.
-- Bricolage Grotesque is served locally as `assets/fonts/bricolage-var.woff2`, a variable face downloaded through Google Fonts. SIL Open Font License 1.1.
+- The hero is the Elias author-hero block (`src/components/ui/elias-author-hero.tsx`), adapted for this portfolio; the changes are listed at the top of the file.
+- React, Motion (`motion/react`) and Lucide icons (`lucide-react`) are installed from npm and bundled by Vite.
+- Inter (900), Figtree (300 to 600) and IBM Plex Mono (400) are self-hosted from the `@fontsource` packages, Latin subsets only. SIL Open Font License 1.1.
 - Brand marks come from [Simple Icons](https://simpleicons.org) over their CDN.
-- Project screenshots, portrait, certificates and resume are the owner's existing portfolio assets.
+- The hero cut-out (`public/ben-cutout.webp`) was made locally from the owner's photo with the ISNet and MODNet matting models (Apache 2.0), run through transformers.js.
+- Project screenshots, photos, certificates and resume are the owner's existing portfolio assets.
