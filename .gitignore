@@ -10,9 +10,8 @@ project/
 elvin-original.jpg
 index.backup.html
 
-# The new portrait's source photo and the design reference. The site serves
-# the cut-out (public/ben-cutout.webp) and a cropped share image instead.
-Ben.jpg
+# The design reference screenshot. (Ben.jpg, the portrait's source photo, is
+# kept in the repo; the site itself serves the cut-out in public/.)
 rujukan.png
 
 # Local dependencies, build output and redesign source.
