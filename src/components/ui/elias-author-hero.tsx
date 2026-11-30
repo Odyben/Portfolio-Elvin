@@ -16,6 +16,7 @@
  * - `nameFit` sizes the two name lines, so a longer or shorter name still spans the composition.
  * - The portrait's proportions come from its width and height props instead of the original 1072x1336 cut-out,
  *   and `portraitAnchor` can move it along the composition.
+ * - Without a portrait the phone figure drops its empty paper and the letter takes the freed width.
  * - `children` render inside the same <main>, after the hero, so the page has one main landmark.
  * - A book can carry the `cells` cover art as well as the original four.
  * - Reduced motion is read in a way that survives server rendering and hydration.
@@ -2325,6 +2326,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   margin-right: -0.05em;
 }
 
+/* The paper the portrait stands on, where the composition's desk sits on a wide screen; none without a portrait */
+[data-portrait='none'] .ea-figure::after {
+  display: none;
+}
+
 /* The paper the portrait stands on, where the composition's desk sits on a wide screen */
 .ea-figure::after {
   content: '';
@@ -3338,7 +3344,7 @@ const Elias = ({
     '--ea-last-fs': fit.last,
     '--ea-first-narrow': fit.firstNarrow,
     '--ea-last-narrow': fit.lastNarrow,
-    '--ea-portrait-ratio': portrait ? portrait.width / portrait.height : 0.8024,
+    '--ea-portrait-ratio': portrait ? portrait.width / portrait.height : 0,
     '--ea-portrait-anchor': portraitAnchor,
     '--ea-portrait-floor': `${portraitMinHeight}px`,
     ...(portraitNarrowSide === 'right' && { '--ea-portrait-narrow-left': 'auto', '--ea-portrait-narrow-right': '-2cqw' })
@@ -3348,7 +3354,12 @@ const Elias = ({
     <EliasContext.Provider value={value}>
       <LazyMotion features={domAnimation}>
         <style>{BLOCK_CSS}</style>
-        <main data-slot='elias' className={cn('bg-ea-page', className)} style={rootStyle}>
+        <main
+          data-slot='elias'
+          data-portrait={portrait ? undefined : 'none'}
+          className={cn('bg-ea-page', className)}
+          style={rootStyle}
+        >
           <HeroSection />
           {children}
         </main>

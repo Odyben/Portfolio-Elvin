@@ -2,6 +2,18 @@ import type { EliasProps } from '@/components/ui/elias-author-hero'
 import { CV, EMAIL, GITHUB } from './content'
 
 /**
+ * The cut-out portrait, cut from Ben.png (its "transparent" background is a checkerboard painted into the pixels,
+ * so it was matted like any photo). To hide it, drop `portrait` from HERO and the image preload in index.html; the
+ * hero then lays out without a figure.
+ */
+export const PORTRAIT = {
+  src: '/ben-cutout.webp',
+  width: 1055,
+  height: 1372,
+  alt: 'Elvin Harrizon in a black graduation robe, hands clasped, looking to his right'
+}
+
+/**
  * The hero's content for the Elias block. The book card shows the projects as hardcovers (title on the cover,
  * the role and the brief on the first page), and the letter holds four promises taken from the work history.
  */
@@ -26,16 +38,11 @@ export const HERO: Omit<EliasProps, 'children'> = {
   portraitAnchor: 878,
   portraitNarrowSide: 'right',
   portraitMinHeight: 480,
+  portrait: PORTRAIT,
   intro: {
     roles: ['Developer', 'IT Support'],
     headline: ['Web systems for', 'hospitals, schools', 'and enterprise teams.'],
     description: 'I build them in Laravel and Flask, and keep the networks behind them running.'
-  },
-  portrait: {
-    src: '/ben-cutout.webp',
-    width: 1111,
-    height: 1500,
-    alt: 'Elvin Harrizon in a black graduation robe, hands clasped, looking to his right'
   },
   books: [
     {
